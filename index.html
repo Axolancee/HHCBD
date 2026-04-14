@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HH CBD · CBD Shop &amp; Vap Shop à Saint-Cyr-l'École</title>
+    <meta name="description" content="Boutique CBD et cigarettes électroniques à Saint-Cyr-l'École. Fleurs, résines, huiles, e-liquides, puffs. Salon climatisé. Ouvert du lundi au samedi 10h–20h.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* =============================================
+           RESET & BASE
+        ============================================= */
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+        :root {
+            --primary:      #6BBFB5;
+            --primary-dk:   #5aada3;
+            --dark-green:   #2D6B5E;
+            --white:        #FFFFFF;
+            --bg:           #F8FAFA;
+            --text:         #333333;
+            --text-muted:   #666666;
+            --gold:         #C9A84C;
+            --border:       #E2EDED;
+            --shadow:       0 4px 24px rgba(107,191,181,.14);
+            --shadow-hv:    0 10px 36px rgba(107,191,181,.28);
+            --r:            16px;
+            --r-sm:         8px;
+            --ease:         all .3s ease;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; height: auto; display: block; }
+
+        section { padding: 88px 0; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Section header */
+        .s-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .s-header h2 {
+            font-size: clamp(2rem,4vw,2.8rem);
+            color: var(--dark-green);
+            margin-bottom: 14px;
+            line-height: 1.2;
+        }
+        .s-header p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            max-width: 560px;
+            margin: 0 auto;
+        }
+        .s-divider {
+            width: 56px; height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--dark-green));
+            border-radius: 2px;
+            margin: 14px auto 22px;
+        }
+
+        /* Scroll reveal */
+        .reveal         { opacity:0; transform:translateY(28px); transition:opacity .65s ease, transform .65s ease; }
+        .reveal-l       { opacity:0; transform:translateX(-28px); transition:opacity .65s ease, transform .65s ease; }
+        .reveal-r       { opacity:0; transform:translateX(28px);  transition:opacity .65s ease, transform .65s ease; }
+        .reveal.on,
+        .reveal-l.on,
+        .reveal-r.on    { opacity:1; transform:translate(0); }
+
+        /* =============================================
+           HEADER
+        ============================================= */
+        .header {
+            position: fixed; inset-inline: 0; top: 0; z-index: 1000;
+            background: rgba(255,255,255,.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            transition: box-shadow .3s ease;
+        }
+        .header.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,.08); }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 24px;
+            gap: 16px;
+        }
+
+        /* ---- Logo ---- */
+        .logo {
+            display: flex; align-items: center; gap: 12px;
+            flex-shrink: 0; cursor: pointer;
+        }
+        .logo-icon { width: 48px; height: 48px; flex-shrink: 0; }
+        .logo-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem; font-weight: 700;
+            color: var(--dark-green); line-height: 1;
+        }
+        .logo-tag {
+            font-size: .62rem; font-weight: 600;
+            color: var(--primary); letter-spacing: .06em;
+            text-transform: uppercase;
+        }
+
+        /* ---- Nav desktop ---- */
+        .nav { display: flex; align-items: center; gap: 4px; }
+        .nav a {
+            padding: 8px 14px; font-size: .9rem; font-weight: 500;
+            color: var(--text); border-radius: var(--r-sm); transition: var(--ease);
+        }
+        .nav a:hover, .nav a.active { color: var(--dark-green); background: var(--bg); }
+
+        /* ---- Header actions ---- */
+        .h-actions { display: flex; align-items: center; gap: 10px; }
+
+        .btn-call {
+            display: flex; align-items: center; gap: 8px;
+            background: var(--primary); color: var(--white);
+            padding: 10px 18px; border-radius: 50px;
+            font-size: .85rem; font-weight: 600;
+            transition: var(--ease); white-space: nowrap;
+        }
+        .btn-call:hover { background: var(--dark-green); transform: translateY(-1px); }
+
+        /* ---- Hamburger ---- */
+        .burger {
+            display: none; flex-direction: column; gap: 5px;
+            background: none; border: none; cursor: pointer; padding: 8px;
+        }
+        .burger span {
+            display: block; width: 24px; height: 2px;
+            background: var(--dark-green); border-radius: 2px; transition: var(--ease);
+        }
+        .burger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+        .burger.open span:nth-child(2) { opacity: 0; }
+        .burger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
+
+        /* ---- Mobile menu ---- */
+        .mob-menu {
+            display: none;
+            position: fixed; top: 72px; left: 0; right: 0;
+            background: var(--white); border-bottom: 1px solid var(--border);
+            padding: 12px 16px 20px; flex-direction: column; gap: 2px;
+            z-index: 999; box-shadow: 0 12px 32px rgba(0,0,0,.08);
+        }
+        .mob-menu.open { display: flex; }
+        .mob-menu a {
+            padding: 12px 14px; font-size: .97rem; font-weight: 500;
+            color: var(--text); border-radius: var(--r-sm); transition: var(--ease);
+        }
+        .mob-menu a:hover { color: var(--dark-green); background: var(--bg); }
+        .mob-menu .mob-call {
+            margin-top: 10px; background: var(--primary); color: var(--white);
+            text-align: center; border-radius: 50px; padding: 14px; font-weight: 600;
+        }
+        .mob-menu .mob-call:hover { background: var(--dark-green); }
+
+        /* =============================================
+           HERO
+        ============================================= */
+        .hero {
+            min-height: 100vh; position: relative;
+            display: flex; align-items: center; overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute; inset: 0;
+            background: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1600&q=80') center/cover no-repeat;
+            background-color: #2D6B5E;
+        }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(135deg, rgba(45,107,94,.88) 0%, rgba(107,191,181,.58) 100%);
+        }
+        .hero-inner {
+            position: relative; z-index: 2;
+            max-width: 1200px; margin: 0 auto;
+            padding: 140px 24px 90px;
+            display: grid; grid-template-columns: 1fr 1fr;
+            align-items: center; gap: 64px;
+        }
+
+        /* hero text */
+        .hero-text { color: var(--white); }
+        .hero-pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(255,255,255,.18); backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,.28);
+            padding: 8px 18px; border-radius: 50px;
+            font-size: .78rem; font-weight: 600;
+            letter-spacing: .06em; text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+        .hero-pill i { color: #B8EDE8; }
+        .hero-title {
+            font-size: clamp(2.3rem,5vw,3.8rem);
+            font-weight: 700; line-height: 1.15; margin-bottom: 22px;
+            text-shadow: 0 2px 20px rgba(0,0,0,.18);
+        }
+        .hero-title span { color: #B8EDE8; }
+        .hero-sub {
+            font-size: 1.1rem; opacity: .92; margin-bottom: 38px;
+            line-height: 1.75; max-width: 480px;
+        }
+        .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+        .btn-hero-primary {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: var(--white); color: var(--dark-green);
+            padding: 15px 30px; border-radius: 50px;
+            font-size: .97rem; font-weight: 700; border: 2px solid var(--white);
+            transition: var(--ease);
+        }
+        .btn-hero-primary:hover {
+            background: transparent; color: var(--white); transform: translateY(-2px);
+        }
+        .btn-hero-sec {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: transparent; color: var(--white);
+            padding: 15px 30px; border-radius: 50px;
+            font-size: .97rem; font-weight: 600;
+            border: 2px solid rgba(255,255,255,.45); transition: var(--ease);
+        }
+        .btn-hero-sec:hover {
+            background: rgba(255,255,255,.14); border-color: var(--white); transform: translateY(-2px);
+        }
+        .hero-meta {
+            display: flex; gap: 22px; margin-top: 36px; flex-wrap: wrap;
+        }
+        .hero-meta-item {
+            display: flex; align-items: center; gap: 7px;
+            font-size: .85rem; color: var(--white); opacity: .88;
+        }
+        .hero-meta-item i { color: #B8EDE8; }
+
+        /* hero card */
+        .hero-card {
+            background: rgba(255,255,255,.12); backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,.22);
+            border-radius: 24px; padding: 32px; color: var(--white);
+            position: relative;
+        }
+        .hero-card-badge {
+            position: absolute; top: -14px; right: 20px;
+            background: linear-gradient(135deg, #C9A84C, #E8C86A);
+            color: var(--white); padding: 8px 16px; border-radius: 50px;
+            font-size: .72rem; font-weight: 700; letter-spacing: .06em;
+            text-transform: uppercase; display: flex; align-items: center; gap: 6px;
+            box-shadow: 0 4px 14px rgba(201,168,76,.45);
+        }
+        .hero-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem; margin-bottom: 20px; opacity: .92;
+        }
+        .hc-items { display: flex; flex-direction: column; gap: 14px; }
+        .hc-item { display: flex; align-items: center; gap: 14px; font-size: .9rem; opacity: .9; }
+        .hc-icon {
+            width: 38px; height: 38px; border-radius: 50%;
+            background: rgba(255,255,255,.16);
+            display: flex; align-items: center; justify-content: center;
+            font-size: .85rem; flex-shrink: 0;
+        }
+        .hc-item strong { display: block; font-size: .92rem; }
+        .hc-item small { font-size: .78rem; opacity: .82; }
+
+        /* =============================================
+           PRODUCTS
+        ============================================= */
+        #produits { background: var(--bg); }
+
+        .tabs {
+            display: flex; justify-content: center; gap: 12px;
+            margin-bottom: 48px; flex-wrap: wrap;
+        }
+        .tab-btn {
+            display: flex; align-items: center; gap: 10px;
+            padding: 13px 28px; border-radius: 50px;
+            font-family: 'Inter', sans-serif; font-size: .97rem; font-weight: 600;
+            cursor: pointer; border: 2px solid var(--border);
+            background: var(--white); color: var(--text-muted); transition: var(--ease);
+        }
+        .tab-btn.active, .tab-btn:hover {
+            border-color: var(--primary); background: var(--primary); color: var(--white);
+        }
+
+        .cat { display: none; }
+        .cat.active { display: block; }
+
+        .cat-header {
+            display: flex; align-items: center; gap: 18px;
+            padding: 22px 28px; border-radius: var(--r);
+            background: var(--white); border: 1px solid var(--border);
+            margin-bottom: 32px;
+        }
+        .cat-icon {
+            width: 54px; height: 54px; border-radius: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.55rem; flex-shrink: 0;
+        }
+        .cat-icon.cbd { background: linear-gradient(135deg,#E0F4F1,#C4E8E4); color: var(--dark-green); }
+        .cat-icon.vap { background: linear-gradient(135deg,#EAF0FF,#C8D5FF); color: #3B5CE6; }
+        .cat-header h3 { font-size: 1.55rem; color: var(--dark-green); margin-bottom: 4px; }
+        .cat-header p { font-size: .88rem; color: var(--text-muted); }
+
+        .prod-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px,1fr));
+            gap: 22px;
+        }
+        .prod-card {
+            background: var(--white); border-radius: var(--r);
+            padding: 26px 22px; border: 1px solid var(--border); transition: var(--ease);
+        }
+        .prod-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hv); border-color: var(--primary);
+        }
+        .prod-icon {
+            width: 52px; height: 52px; border-radius: 13px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.45rem; margin-bottom: 16px;
+        }
+        .prod-card.cbd .prod-icon { background: linear-gradient(135deg,#E0F4F1,#C4E8E4); color: var(--dark-green); }
+        .prod-card.vap .prod-icon { background: linear-gradient(135deg,#EAF0FF,#C8D5FF); color: #3B5CE6; }
+        .prod-card h4 { font-size: 1.1rem; color: var(--dark-green); margin-bottom: 9px; }
+        .prod-card p { font-size: .86rem; color: var(--text-muted); line-height: 1.65; }
+        .prod-badge {
+            display: inline-flex; align-items: center; gap: 5px;
+            margin-top: 13px; padding: 4px 12px; border-radius: 20px;
+            font-size: .73rem; font-weight: 600;
+        }
+        .badge-g { background: #E0F4F1; color: var(--dark-green); }
+        .badge-b { background: #EAF0FF; color: #3B5CE6; }
+
+        /* =============================================
+           ABOUT
+        ============================================= */
+        #apropos { background: var(--white); }
+
+        .about-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 64px; align-items: center;
+        }
+        .about-img-wrap { position: relative; }
+        .about-img {
+            width: 100%; height: 500px; object-fit: cover;
+            border-radius: 24px; object-position: center;
+        }
+        .about-badge {
+            position: absolute; bottom: -18px; right: -18px;
+            background: var(--white); border: 1px solid var(--border);
+            border-radius: var(--r); padding: 18px 22px;
+            box-shadow: var(--shadow); text-align: center;
+        }
+        .about-badge .num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem; font-weight: 700; color: var(--dark-green); display: block;
+        }
+        .about-badge .lbl { font-size: .78rem; color: var(--text-muted); }
+
+        .about-tag {
+            display: inline-block; background: var(--bg); color: var(--primary);
+            padding: 5px 13px; border-radius: 20px;
+            font-size: .76rem; font-weight: 700;
+            letter-spacing: .06em; text-transform: uppercase; margin-bottom: 18px;
+        }
+        .about-text h2 {
+            font-size: clamp(1.7rem,3.5vw,2.4rem);
+            color: var(--dark-green); margin-bottom: 18px; line-height: 1.3;
+        }
+        .about-text p {
+            font-size: .95rem; color: var(--text-muted);
+            line-height: 1.82; margin-bottom: 14px;
+        }
+        .vals {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 14px; margin-top: 28px;
+        }
+        .val {
+            display: flex; align-items: flex-start; gap: 12px;
+            padding: 14px; background: var(--bg); border-radius: var(--r-sm);
+        }
+        .val-ico {
+            width: 34px; height: 34px; border-radius: 50%;
+            background: var(--primary);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--white); font-size: .78rem; flex-shrink: 0;
+        }
+        .val h5 { font-size: .88rem; font-weight: 700; color: var(--dark-green); margin-bottom: 2px; }
+        .val p  { font-size: .78rem; color: var(--text-muted); margin: 0; }
+
+        .ac-box {
+            display: flex; align-items: center; gap: 18px;
+            background: linear-gradient(135deg, var(--dark-green), var(--primary));
+            color: var(--white); padding: 20px 24px; border-radius: var(--r); margin-top: 26px;
+        }
+        .ac-box i { font-size: 1.9rem; opacity: .9; }
+        .ac-box h5 { font-weight: 700; font-size: .97rem; margin-bottom: 3px; }
+        .ac-box p  { font-size: .83rem; opacity: .85; margin: 0; }
+
+        /* =============================================
+           GALLERY
+        ============================================= */
+        #galerie { background: var(--bg); }
+
+        .gal-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 14px;
+        }
+        .gal-item {
+            position: relative; border-radius: var(--r);
+            overflow: hidden; cursor: pointer;
+        }
+        .gal-item:nth-child(1) { grid-row: span 2; }
+        .gal-item:nth-child(4) { grid-column: span 2; }
+        .gal-item img {
+            width: 100%; height: 100%; min-height: 200px;
+            object-fit: cover; transition: transform .5s ease;
+        }
+        .gal-item:hover img { transform: scale(1.06); }
+        .gal-ov {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(45,107,94,.72) 0%, transparent 60%);
+            opacity: 0; transition: var(--ease);
+            display: flex; align-items: flex-end; padding: 18px;
+        }
+        .gal-item:hover .gal-ov { opacity: 1; }
+        .gal-ov span { color: var(--white); font-size: .9rem; font-weight: 500; }
+
+        /* =============================================
+           TESTIMONIALS
+        ============================================= */
+        #temoignages { background: var(--white); }
+
+        .testi-grid {
+            display: grid; grid-template-columns: repeat(2,1fr); gap: 22px;
+        }
+        .testi-card {
+            background: var(--bg); border-radius: var(--r);
+            padding: 30px; border: 1px solid var(--border);
+            transition: var(--ease); position: relative;
+        }
+        .testi-card:hover {
+            transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--primary);
+        }
+        .testi-card::before {
+            content: '"'; position: absolute; top: 14px; right: 22px;
+            font-family: 'Playfair Display', serif; font-size: 5rem;
+            color: var(--primary); opacity: .2; line-height: 1;
+        }
+        .stars { color: #F5A623; font-size: .95rem; margin-bottom: 14px; display: flex; gap: 2px; }
+        .testi-txt {
+            font-size: .93rem; color: var(--text); line-height: 1.75;
+            margin-bottom: 22px; font-style: italic;
+        }
+        .testi-author { display: flex; align-items: center; gap: 12px; }
+        .avatar {
+            width: 42px; height: 42px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--dark-green));
+            display: flex; align-items: center; justify-content: center;
+            color: var(--white); font-weight: 700; font-size: .97rem; flex-shrink: 0;
+        }
+        .auth-name { font-size: .88rem; font-weight: 700; color: var(--dark-green); }
+        .auth-loc  { font-size: .78rem; color: var(--text-muted); }
+
+        /* =============================================
+           CONTACT
+        ============================================= */
+        #contact { background: var(--bg); }
+
+        .contact-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+        }
+        .cinfo { display: flex; flex-direction: column; gap: 26px; }
+        .cinfo-title { font-size: 1.75rem; color: var(--dark-green); margin-bottom: 2px; }
+        .cinfo-sub { font-size: .92rem; color: var(--text-muted); }
+
+        .citem { display: flex; gap: 15px; align-items: flex-start; }
+        .citem-ico {
+            width: 42px; height: 42px; background: var(--white);
+            border: 1px solid var(--border); border-radius: 11px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--primary); font-size: .97rem; flex-shrink: 0;
+        }
+        .citem h5 {
+            font-size: .78rem; font-weight: 700; color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px;
+        }
+        .citem p, .citem a { font-size: .93rem; color: var(--text); line-height: 1.6; }
+        .citem a { color: var(--primary); font-weight: 700; }
+
+        .hours { display: flex; flex-direction: column; gap: 4px; }
+        .hrow {
+            display: flex; justify-content: space-between;
+            font-size: .88rem; padding: 5px 0; border-bottom: 1px solid var(--border);
+        }
+        .hrow:last-child { border-bottom: none; }
+        .hrow .day  { color: var(--text-muted); }
+        .hrow .time { font-weight: 700; color: var(--dark-green); }
+        .hrow .cls  { color: #D94F4F; font-weight: 700; }
+
+        /* form */
+        .cf-wrap {
+            background: var(--white); border-radius: var(--r);
+            padding: 34px; border: 1px solid var(--border);
+        }
+        .cf-wrap h3 { font-size: 1.35rem; color: var(--dark-green); margin-bottom: 22px; }
+        .fg { margin-bottom: 18px; }
+        .fg label {
+            display: block; font-size: .84rem; font-weight: 600;
+            color: var(--text); margin-bottom: 7px;
+        }
+        .fg input, .fg textarea, .fg select {
+            width: 100%; padding: 12px 15px;
+            border: 1.5px solid var(--border); border-radius: var(--r-sm);
+            font-family: 'Inter', sans-serif; font-size: .9rem;
+            color: var(--text); background: var(--bg); transition: var(--ease); outline: none;
+        }
+        .fg input:focus, .fg textarea:focus, .fg select:focus {
+            border-color: var(--primary); background: var(--white);
+            box-shadow: 0 0 0 3px rgba(107,191,181,.16);
+        }
+        .fg input.err, .fg textarea.err { border-color: #D94F4F; }
+        .fg .emsg { color: #D94F4F; font-size: .76rem; margin-top: 4px; display: none; }
+        .fg .emsg.on { display: block; }
+        .fg textarea { resize: vertical; min-height: 116px; }
+
+        .btn-send {
+            width: 100%; padding: 15px;
+            background: linear-gradient(135deg, var(--primary), var(--dark-green));
+            color: var(--white); border: none; border-radius: 50px;
+            font-size: .97rem; font-weight: 700; cursor: pointer;
+            font-family: 'Inter', sans-serif; transition: var(--ease);
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+        .btn-send:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(107,191,181,.42);
+        }
+        .f-success {
+            display: none; background: #E0F4F1;
+            border: 1px solid var(--primary); border-radius: var(--r-sm);
+            padding: 14px; text-align: center;
+            color: var(--dark-green); font-weight: 700; margin-top: 14px;
+        }
+        .f-success.on { display: block; }
+
+        .map-wrap {
+            grid-column: 1 / -1; border-radius: var(--r); overflow: hidden;
+            height: 380px; border: 1px solid var(--border); margin-top: 8px;
+        }
+        .map-wrap iframe { width: 100%; height: 100%; border: none; }
+
+        /* =============================================
+           FOOTER
+        ============================================= */
+        .footer {
+            background: var(--dark-green);
+            color: rgba(255,255,255,.78);
+            padding: 64px 0 0;
+        }
+        .footer-grid {
+            display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px; margin-bottom: 48px;
+        }
+        .fbrand p { font-size: .87rem; line-height: 1.75; margin: 14px 0 22px; opacity: .74; }
+        .socials { display: flex; gap: 10px; }
+        .soc {
+            width: 38px; height: 38px; background: rgba(255,255,255,.1);
+            border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            color: var(--white); font-size: .97rem; transition: var(--ease);
+        }
+        .soc:hover { background: var(--primary); transform: translateY(-2px); }
+
+        .fcol h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem; color: var(--white); margin-bottom: 18px;
+        }
+        .fcol ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+        .fcol ul li a {
+            font-size: .86rem; opacity: .74; transition: var(--ease);
+            display: flex; align-items: center; gap: 6px;
+        }
+        .fcol ul li a:hover { opacity: 1; color: var(--primary); }
+        .fcol ul li a i { font-size: .72rem; color: var(--primary); }
+
+        .fhours { display: flex; flex-direction: column; gap: 7px; }
+        .fhrow {
+            display: flex; justify-content: space-between;
+            font-size: .84rem; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+        .fhrow:last-child { border-bottom: none; }
+        .fhrow .fd { opacity: .7; }
+        .fhrow .ft { color: #B8EDE8; font-weight: 600; }
+        .fhrow .fc { color: #FF8A8A; font-weight: 600; }
+
+        .fcontact { display: flex; flex-direction: column; gap: 8px; margin-top: 16px; }
+        .fcontact a, .fcontact span {
+            display: flex; align-items: flex-start; gap: 8px;
+            font-size: .85rem; opacity: .78; color: inherit;
+        }
+        .fcontact i { color: var(--primary); margin-top: 2px; flex-shrink: 0; }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,.1);
+            padding: 18px 0;
+            display: flex; align-items: center; justify-content: space-between;
+            font-size: .8rem; opacity: .55; flex-wrap: wrap; gap: 6px;
+        }
+
+        /* =============================================
+           RESPONSIVE
+        ============================================= */
+        @media (max-width: 1024px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            section { padding: 64px 0; }
+            .nav { display: none; }
+            .burger { display: flex; }
+            .btn-call .call-txt { display: none; }
+            .hero-inner { grid-template-columns: 1fr; padding-top: 110px; }
+            .hero-card  { display: none; }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-img-wrap { order: -1; }
+            .about-img  { height: 300px; }
+            .about-badge { bottom: -14px; right: -10px; }
+            .testi-grid { grid-template-columns: 1fr; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .gal-grid { grid-template-columns: repeat(2,1fr); }
+            .gal-item:nth-child(1) { grid-row: auto; }
+            .gal-item:nth-child(4) { grid-column: auto; }
+            .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+            .hero-ctas  { flex-direction: column; align-items: flex-start; }
+            .vals { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 480px) {
+            .gal-grid { grid-template-columns: 1fr; }
+            .prod-grid { grid-template-columns: 1fr 1fr; }
+            .cf-wrap  { padding: 22px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================================================================
+     HEADER
+================================================================ -->
+<header class="header" id="hdr">
+    <div class="header-inner">
+        <!-- Logo SVG -->
+        <a href="#accueil" class="logo">
+            <img src="logo-hhcbd.png" class="logo-icon" alt="Logo HH CBD">
+            <div>
+                <div class="logo-name">HH CBD</div>
+                <div class="logo-tag">CBD &amp; Vap Shop</div>
+            </div>
+        </a>
+
+        <!-- Nav desktop -->
+        <nav class="nav" id="desknav">
+            <a href="#accueil">Accueil</a>
+            <a href="#produits">Produits</a>
+            <a href="#apropos">À propos</a>
+            <a href="#galerie">Galerie</a>
+            <a href="#temoignages">Avis</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="h-actions">
+            <a href="tel:0130504948" class="btn-call">
+                <i class="fa-solid fa-phone"></i>
+                <span class="call-txt">01 30 50 49 48</span>
+            </a>
+            <button class="burger" id="burger" aria-label="Ouvrir le menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <nav class="mob-menu" id="mobmenu">
+        <a href="#accueil"     onclick="closeMenu()">Accueil</a>
+        <a href="#produits"    onclick="closeMenu()">Produits</a>
+        <a href="#apropos"     onclick="closeMenu()">À propos</a>
+        <a href="#galerie"     onclick="closeMenu()">Galerie</a>
+        <a href="#temoignages" onclick="closeMenu()">Avis clients</a>
+        <a href="#contact"     onclick="closeMenu()">Contact</a>
+        <a href="tel:0130504948" class="mob-call">
+            <i class="fa-solid fa-phone"></i>&nbsp; 01 30 50 49 48 · Appeler maintenant
+        </a>
+    </nav>
+</header>
+
+
+<!-- ================================================================
+     HERO
+================================================================ -->
+<section id="accueil" class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-inner">
+        <!-- Texte gauche -->
+        <div class="hero-text">
+            <div class="hero-pill">
+                <i class="fa-solid fa-leaf"></i>
+                Boutique CBD &amp; Vap Shop · Saint-Cyr-l'École
+            </div>
+            <h1 class="hero-title">
+                Votre espace bien-être<br>
+                à <span>Saint-Cyr-l'École</span>
+            </h1>
+            <p class="hero-sub">
+                Fleurs, résines et huiles CBD premium, cigarettes électroniques, e-liquides et bar à goûts. Un salon climatisé et accueillant, avec une équipe à votre écoute.
+            </p>
+            <div class="hero-ctas">
+                <a href="#produits" class="btn-hero-primary">
+                    <i class="fa-solid fa-leaf"></i> Découvrir nos produits
+                </a>
+                <a href="#contact" class="btn-hero-sec">
+                    <i class="fa-solid fa-location-dot"></i> Nous trouver
+                </a>
+            </div>
+            <div class="hero-meta">
+                <div class="hero-meta-item"><i class="fa-solid fa-clock"></i> Lun – Sam · 10h–20h</div>
+                <div class="hero-meta-item"><i class="fa-solid fa-location-dot"></i> 78210 Saint-Cyr-l'École</div>
+                <div class="hero-meta-item"><i class="fa-solid fa-snowflake"></i> Salon climatisé</div>
+            </div>
+        </div>
+
+        <!-- Carte droite -->
+        <div class="hero-card">
+            <div class="hero-card-badge"><i class="fa-solid fa-snowflake"></i> Salon climatisé</div>
+            <h3 class="hero-card-title">Nos univers en boutique</h3>
+            <div class="hc-items">
+                <div class="hc-item">
+                    <div class="hc-icon"><i class="fa-solid fa-seedling"></i></div>
+                    <div>
+                        <strong>CBD Shop</strong>
+                        <small>Fleurs · Résines · Huiles · Crèmes · Thés</small>
+                    </div>
+                </div>
+                <div class="hc-item">
+                    <div class="hc-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                    <div>
+                        <strong>Vap Shop</strong>
+                        <small>E-cigarettes · E-liquides · Puffs · Recharges</small>
+                    </div>
+                </div>
+                <div class="hc-item">
+                    <div class="hc-icon"><i class="fa-solid fa-star"></i></div>
+                    <div>
+                        <strong>Bar à goûts</strong>
+                        <small>Testez vos e-liquides avant d'acheter</small>
+                    </div>
+                </div>
+                <div class="hc-item">
+                    <div class="hc-icon"><i class="fa-solid fa-comments"></i></div>
+                    <div>
+                        <strong>Conseil personnalisé</strong>
+                        <small>Équipe disponible pour vous orienter</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     PRODUITS
+================================================================ -->
+<section id="produits">
+    <div class="container">
+        <div class="s-header reveal">
+            <h2>Nos Produits &amp; Services</h2>
+            <div class="s-divider"></div>
+            <p>Deux univers distincts, une même exigence de qualité et de conseil.</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs reveal">
+            <button class="tab-btn active" id="tab-cbd" onclick="switchTab('cbd')">
+                <i class="fa-solid fa-seedling"></i> CBD Shop
+            </button>
+            <button class="tab-btn" id="tab-vap" onclick="switchTab('vap')">
+                <i class="fa-solid fa-fire-flame-curved"></i> Vap Shop
+            </button>
+        </div>
+
+        <!-- CBD -->
+        <div class="cat active" id="cat-cbd">
+            <div class="cat-header reveal">
+                <div class="cat-icon cbd"><i class="fa-solid fa-seedling"></i></div>
+                <div>
+                    <h3>CBD Shop</h3>
+                    <p>Produits naturels issus du chanvre, sélectionnés pour leur qualité et leurs bienfaits.</p>
+                </div>
+            </div>
+            <div class="prod-grid">
+                <div class="prod-card cbd reveal">
+                    <div class="prod-icon"><i class="fa-solid fa-cannabis"></i></div>
+                    <h4>Fleurs de CBD</h4>
+                    <p>Une sélection de fleurs premium, riches en cannabidiol, pour une détente naturelle et apaisante au quotidien.</p>
+                    <span class="prod-badge badge-g"><i class="fa-solid fa-leaf"></i> 100 % légal</span>
+                </div>
+                <div class="prod-card cbd reveal" style="transition-delay:.08s">
+                    <div class="prod-icon"><i class="fa-solid fa-mortar-pestle"></i></div>
+                    <h4>Résines de CBD</h4>
+                    <p>Résines artisanales d'exception issues d'une extraction soignée pour une expérience olfactive incomparable.</p>
+                    <span class="prod-badge badge-g"><i class="fa-solid fa-star"></i> Premium</span>
+                </div>
+                <div class="prod-card cbd reveal" style="transition-delay:.16s">
+                    <div class="prod-icon"><i class="fa-solid fa-droplet"></i></div>
+                    <h4>Huiles de CBD</h4>
+                    <p>Huiles sublinguales à différentes concentrations pour s'adapter à chaque besoin et rythme de vie.</p>
+                    <span class="prod-badge badge-g"><i class="fa-solid fa-shield-halved"></i> Certifiées</span>
+                </div>
+                <div class="prod-card cbd reveal" style="transition-delay:.12s">
+                    <div class="prod-icon"><i class="fa-solid fa-hand-sparkles"></i></div>
+                    <h4>Crèmes &amp; Cosmétiques</h4>
+                    <p>Gamme de soins enrichis au CBD pour hydrater, apaiser et revitaliser votre peau en profondeur.</p>
+                    <span class="prod-badge badge-g"><i class="fa-solid fa-heart"></i> Bien-être</span>
+                </div>
+                <div class="prod-card cbd reveal" style="transition-delay:.2s">
+                    <div class="prod-icon"><i class="fa-solid fa-mug-hot"></i></div>
+                    <h4>Thés &amp; Infusions</h4>
+                    <p>Mélanges d'herbes et de fleurs au CBD pour des rituels bien-être doux et savoureux, matin et soir.</p>
+                    <span class="prod-badge badge-g"><i class="fa-solid fa-mug-hot"></i> Naturel</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- VAP -->
+        <div class="cat" id="cat-vap">
+            <div class="cat-header reveal">
+                <div class="cat-icon vap"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                <div>
+                    <h3>Vap Shop</h3>
+                    <p>Tout l'univers de la cigarette électronique : matériel, consommables et bar à goûts unique.</p>
+                </div>
+            </div>
+            <div class="prod-grid">
+                <div class="prod-card vap reveal">
+                    <div class="prod-icon"><i class="fa-solid fa-battery-full"></i></div>
+                    <h4>E-Cigarettes</h4>
+                    <p>Large gamme pour débutants et confirmés : kits pod, box, mods. Toutes grandes marques disponibles.</p>
+                    <span class="prod-badge badge-b"><i class="fa-solid fa-bolt"></i> Toutes marques</span>
+                </div>
+                <div class="prod-card vap reveal" style="transition-delay:.08s">
+                    <div class="prod-icon"><i class="fa-solid fa-flask"></i></div>
+                    <h4>E-Liquides</h4>
+                    <p>Des centaines de saveurs : fruité, gourmand, menthol, tabac. Tous les taux de nicotine disponibles.</p>
+                    <span class="prod-badge badge-b"><i class="fa-solid fa-palette"></i> +200 saveurs</span>
+                </div>
+                <div class="prod-card vap reveal" style="transition-delay:.16s">
+                    <div class="prod-icon"><i class="fa-solid fa-wind"></i></div>
+                    <h4>Puffs</h4>
+                    <p>Cigarettes électroniques jetables prêtes à l'emploi, idéales pour l'essai ou les déplacements.</p>
+                    <span class="prod-badge badge-b"><i class="fa-solid fa-check"></i> Prêt à l'emploi</span>
+                </div>
+                <div class="prod-card vap reveal" style="transition-delay:.12s">
+                    <div class="prod-icon"><i class="fa-solid fa-plug"></i></div>
+                    <h4>Recharges &amp; Accessoires</h4>
+                    <p>Résistances, batteries, drip-tips et tout le nécessaire pour entretenir et personnaliser votre setup.</p>
+                    <span class="prod-badge badge-b"><i class="fa-solid fa-wrench"></i> Accessoires</span>
+                </div>
+                <div class="prod-card vap reveal" style="transition-delay:.2s">
+                    <div class="prod-icon"><i class="fa-solid fa-star"></i></div>
+                    <h4>Bar à Goûts</h4>
+                    <p>Testez nos e-liquides en boutique avant d'acheter. Notre bar à goûts est unique dans le secteur !</p>
+                    <span class="prod-badge badge-b"><i class="fa-solid fa-vial"></i> Test en boutique</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     À PROPOS
+================================================================ -->
+<section id="apropos">
+    <div class="container">
+        <div class="about-grid">
+            <!-- Image -->
+            <div class="about-img-wrap reveal-l">
+                <img
+                    src="boutique.jpg"
+                    alt="Intérieur boutique HH CBD Saint-Cyr-l'École"
+                    class="about-img"
+                    loading="lazy"
+                >
+                <div class="about-badge">
+                    <span class="num">5 ★</span>
+                    <span class="lbl">Avis clients</span>
+                </div>
+            </div>
+
+            <!-- Texte -->
+            <div class="about-text reveal-r">
+                <span class="about-tag">À propos</span>
+                <h2>Une boutique pensée pour votre bien-être</h2>
+                <p>
+                    HH CBD est votre boutique de référence à Saint-Cyr-l'École pour tout ce qui touche au CBD et à la cigarette électronique. Fondée avec la passion du bien-être naturel, notre enseigne vous propose une sélection rigoureuse de produits de qualité, testés et approuvés.
+                </p>
+                <p>
+                    Notre équipe passionnée et formée est toujours disponible pour vous guider, vous conseiller et répondre à toutes vos questions, que vous soyez novice ou connaisseur. Ici, chaque visite est une expérience personnalisée.
+                </p>
+
+                <div class="vals">
+                    <div class="val">
+                        <div class="val-ico"><i class="fa-solid fa-check"></i></div>
+                        <div>
+                            <h5>Qualité Garantie</h5>
+                            <p>Produits testés et sélectionnés avec soin</p>
+                        </div>
+                    </div>
+                    <div class="val">
+                        <div class="val-ico"><i class="fa-solid fa-heart"></i></div>
+                        <div>
+                            <h5>Bien-être</h5>
+                            <p>Votre santé au cœur de nos priorités</p>
+                        </div>
+                    </div>
+                    <div class="val">
+                        <div class="val-ico"><i class="fa-solid fa-comments"></i></div>
+                        <div>
+                            <h5>Conseil Expert</h5>
+                            <p>Équipe formée et à votre écoute</p>
+                        </div>
+                    </div>
+                    <div class="val">
+                        <div class="val-ico"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div>
+                            <h5>100 % Légal</h5>
+                            <p>Conformité totale à la réglementation</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ac-box">
+                    <i class="fa-solid fa-snowflake"></i>
+                    <div>
+                        <h5>Salon entièrement climatisé</h5>
+                        <p>Profitez d'un espace confortable été comme hiver pour découvrir nos produits sereinement.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     GALERIE
+================================================================ -->
+<section id="galerie">
+    <div class="container">
+        <div class="s-header reveal">
+            <h2>Notre Galerie</h2>
+            <div class="s-divider"></div>
+            <p>Un aperçu de notre univers bien-être et de notre sélection de produits.</p>
+        </div>
+
+        <div class="gal-grid">
+            <div class="gal-item reveal">
+                <img src="boutique.jpg" alt="Boutique HH CBD" loading="lazy">
+                <div class="gal-ov"><span>Notre boutique</span></div>
+            </div>
+            <div class="gal-item reveal" style="transition-delay:.08s">
+                <img src="https://source.unsplash.com/featured/600x400/?wellness,natural,green" alt="Bien-être naturel" loading="lazy">
+                <div class="gal-ov"><span>Bien-être naturel</span></div>
+            </div>
+            <div class="gal-item reveal" style="transition-delay:.16s">
+                <img src="https://source.unsplash.com/featured/600x400/?vape,ecigarette,smoke" alt="Vap Shop" loading="lazy">
+                <div class="gal-ov"><span>Vap Shop</span></div>
+            </div>
+            <div class="gal-item reveal" style="transition-delay:.12s">
+                <img src="produits.jpg" alt="Produits Vap Shop HH CBD" loading="lazy">
+                <div class="gal-ov"><span>Notre sélection Vap Shop</span></div>
+            </div>
+            <div class="gal-item reveal" style="transition-delay:.2s">
+                <img src="https://source.unsplash.com/featured/600x400/?tea,herbal,wellness" alt="Thés et infusions" loading="lazy">
+                <div class="gal-ov"><span>Thés &amp; Infusions</span></div>
+            </div>
+            <div class="gal-item reveal" style="transition-delay:.24s">
+                <img src="https://source.unsplash.com/featured/600x400/?vape,liquid,colorful" alt="E-liquides" loading="lazy">
+                <div class="gal-ov"><span>E-Liquides &amp; Bar à goûts</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     TÉMOIGNAGES
+================================================================ -->
+<section id="temoignages">
+    <div class="container">
+        <div class="s-header reveal">
+            <h2>Ce que disent nos clients</h2>
+            <div class="s-divider"></div>
+            <p>La satisfaction de nos clients est notre plus belle récompense.</p>
+        </div>
+
+        <div class="testi-grid">
+            <div class="testi-card reveal">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p class="testi-txt">
+                    "Je recommande, les produits sont de bonne qualité, l'accueil est chaleureux et le vendeur est à l'écoute du client et de bon conseil, de même pour son collègue. Dommage que pour se garer près du magasin ça soit embêtant."
+                </p>
+                <div class="testi-author">
+                    <div class="avatar">C</div>
+                    <div>
+                        <div class="auth-name">Corinne CaT</div>
+                        <div class="auth-loc">Visité en février · il y a un mois</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testi-card reveal" style="transition-delay:.1s">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p class="testi-txt">
+                    "Une petite boutique où tout y est : l'accueil, des variétés de beu top de chez top... Seul défaut, le stationnement. Mais un parking à 50m au croisement de St Cyr et un autre juste après la boutique en direction de Versailles."
+                </p>
+                <div class="testi-author">
+                    <div class="avatar">F</div>
+                    <div>
+                        <div class="auth-name">François Toupet</div>
+                        <div class="auth-loc">Visité en janvier · il y a 2 mois</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testi-card reveal" style="transition-delay:.15s">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p class="testi-txt">
+                    "Super boutique ! Vendeur très accueillant ! Les produits sont tops ! Vraiment une des meilleures boutiques que j'ai fréquentées 😊"
+                </p>
+                <div class="testi-author">
+                    <div class="avatar">B</div>
+                    <div>
+                        <div class="auth-name">Bérénice Vayssette</div>
+                        <div class="auth-loc">Visité en novembre 2025 · il y a 5 mois</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testi-card reveal" style="transition-delay:.2s">
+                <div class="stars">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <p class="testi-txt">
+                    "Des produits de très bonne qualité ! Le vendeur est souriant, accueillant et à l'écoute. Le service est rapide et professionnel. Une excellente expérience d'achat, je recommande vivement ! Prix des produits très intéressant !"
+                </p>
+                <div class="testi-author">
+                    <div class="avatar">L</div>
+                    <div>
+                        <div class="auth-name">Lab Lab</div>
+                        <div class="auth-loc">Avis Google · il y a 8 mois</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     CONTACT
+================================================================ -->
+<section id="contact">
+    <div class="container">
+        <div class="s-header reveal">
+            <h2>Nous Contacter</h2>
+            <div class="s-divider"></div>
+            <p>Venez nous rendre visite ou envoyez-nous un message, nous sommes là pour vous.</p>
+        </div>
+
+        <div class="contact-grid">
+            <!-- Infos -->
+            <div class="cinfo reveal-l">
+                <div>
+                    <h3 class="cinfo-title">HH CBD</h3>
+                    <p class="cinfo-sub">CBD Shop &amp; Vap Shop · Produits de bien-être &amp; cigarette électronique</p>
+                </div>
+
+                <div class="citem">
+                    <div class="citem-ico"><i class="fa-solid fa-location-dot"></i></div>
+                    <div>
+                        <h5>Adresse</h5>
+                        <p>25 Av. de la Division Leclerc<br>78210 Saint-Cyr-l'École</p>
+                    </div>
+                </div>
+
+                <div class="citem">
+                    <div class="citem-ico"><i class="fa-solid fa-phone"></i></div>
+                    <div>
+                        <h5>Téléphone</h5>
+                        <a href="tel:0130504948">01 30 50 49 48</a>
+                    </div>
+                </div>
+
+                <div class="citem">
+                    <div class="citem-ico"><i class="fa-solid fa-clock"></i></div>
+                    <div>
+                        <h5>Horaires d'ouverture</h5>
+                        <div class="hours">
+                            <div class="hrow"><span class="day">Lundi</span><span class="time">10h00 – 20h00</span></div>
+                            <div class="hrow"><span class="day">Mardi</span><span class="time">10h00 – 20h00</span></div>
+                            <div class="hrow"><span class="day">Mercredi</span><span class="time">10h00 – 20h00</span></div>
+                            <div class="hrow"><span class="day">Jeudi</span><span class="time">10h00 – 20h00</span></div>
+                            <div class="hrow"><span class="day">Vendredi</span><span class="time">10h00 – 20h00</span></div>
+                            <div class="hrow"><span class="day">Samedi</span><span class="time">10h00 – 20h00</span></div>
+                            <div class="hrow"><span class="day">Dimanche</span><span class="cls">Fermé</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulaire -->
+            <div class="cf-wrap reveal-r">
+                <h3>Envoyez-nous un message</h3>
+                <form id="cform" novalidate>
+                    <div class="fg">
+                        <label for="fname">Votre nom *</label>
+                        <input type="text" id="fname" placeholder="Ex : Jean Dupont">
+                        <span class="emsg" id="fname-e">Veuillez entrer votre nom (min. 2 caractères).</span>
+                    </div>
+                    <div class="fg">
+                        <label for="femail">Votre email *</label>
+                        <input type="email" id="femail" placeholder="votre@email.fr">
+                        <span class="emsg" id="femail-e">Veuillez entrer un email valide.</span>
+                    </div>
+                    <div class="fg">
+                        <label for="fsujet">Sujet</label>
+                        <select id="fsujet">
+                            <option value="">Choisir un sujet…</option>
+                            <option value="cbd">Question CBD</option>
+                            <option value="vap">Question Vap Shop</option>
+                            <option value="horaires">Horaires &amp; Accès</option>
+                            <option value="autre">Autre</option>
+                        </select>
+                    </div>
+                    <div class="fg">
+                        <label for="fmsg">Votre message *</label>
+                        <textarea id="fmsg" placeholder="Comment pouvons-nous vous aider ?"></textarea>
+                        <span class="emsg" id="fmsg-e">Veuillez écrire votre message (min. 10 caractères).</span>
+                    </div>
+                    <button type="submit" class="btn-send" id="bsend">
+                        <i class="fa-solid fa-paper-plane"></i> Envoyer le message
+                    </button>
+                    <div class="f-success" id="fsuccess">
+                        <i class="fa-solid fa-circle-check"></i> Message envoyé ! Nous vous répondrons très rapidement.
+                    </div>
+                </form>
+            </div>
+
+            <!-- Google Maps -->
+            <div class="map-wrap reveal">
+                <iframe
+                    src="https://maps.google.com/maps?q=25+Avenue+de+la+Division+Leclerc+78210+Saint-Cyr-l%27Ecole+France&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="HH CBD · 25 Av. de la Division Leclerc, 78210 Saint-Cyr-l'École"
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <!-- Brand -->
+            <div class="fbrand">
+                <div class="logo" style="margin-bottom:14px">
+                    <img src="logo-hhcbd.png" class="logo-icon" alt="Logo HH CBD">
+                    <div>
+                        <div class="logo-name" style="color:#fff">HH CBD</div>
+                        <div class="logo-tag">CBD &amp; Vap Shop</div>
+                    </div>
+                </div>
+                <p>Votre boutique bien-être à Saint-Cyr-l'École. Fleurs CBD, résines, huiles, cigarettes électroniques et bien plus, dans un salon climatisé et accueillant.</p>
+                <div class="socials">
+                    <a href="#" class="soc" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="soc" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="soc" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="fcol">
+                <h4>Navigation</h4>
+                <ul>
+                    <li><a href="#accueil"><i class="fa-solid fa-chevron-right"></i> Accueil</a></li>
+                    <li><a href="#produits"><i class="fa-solid fa-chevron-right"></i> Produits</a></li>
+                    <li><a href="#apropos"><i class="fa-solid fa-chevron-right"></i> À propos</a></li>
+                    <li><a href="#galerie"><i class="fa-solid fa-chevron-right"></i> Galerie</a></li>
+                    <li><a href="#temoignages"><i class="fa-solid fa-chevron-right"></i> Avis clients</a></li>
+                    <li><a href="#contact"><i class="fa-solid fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Produits -->
+            <div class="fcol">
+                <h4>Nos produits</h4>
+                <ul>
+                    <li><a href="#produits"><i class="fa-solid fa-chevron-right"></i> Fleurs CBD</a></li>
+                    <li><a href="#produits"><i class="fa-solid fa-chevron-right"></i> Résines CBD</a></li>
+                    <li><a href="#produits"><i class="fa-solid fa-chevron-right"></i> Huiles CBD</a></li>
+                    <li><a href="#produits"><i class="fa-solid fa-chevron-right"></i> E-Cigarettes</a></li>
+                    <li><a href="#produits"><i class="fa-solid fa-chevron-right"></i> E-Liquides</a></li>
+                    <li><a href="#produits"><i class="fa-solid fa-chevron-right"></i> Bar à goûts</a></li>
+                </ul>
+            </div>
+
+            <!-- Horaires -->
+            <div class="fcol">
+                <h4>Horaires &amp; Contact</h4>
+                <div class="fhours">
+                    <div class="fhrow"><span class="fd">Lundi – Vendredi</span><span class="ft">10h – 20h</span></div>
+                    <div class="fhrow"><span class="fd">Samedi</span><span class="ft">10h – 20h</span></div>
+                    <div class="fhrow"><span class="fd">Dimanche</span><span class="fc">Fermé</span></div>
+                </div>
+                <div class="fcontact">
+                    <a href="tel:0130504948"><i class="fa-solid fa-phone"></i> 01 30 50 49 48</a>
+                    <span><i class="fa-solid fa-location-dot"></i> 25 Av. de la Division Leclerc, 78210 Saint-Cyr-l'École</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <span>© 2024 HH CBD · Tous droits réservés</span>
+            <span>25 Av. de la Division Leclerc, 78210 Saint-Cyr-l'École</span>
+        </div>
+    </div>
+</footer>
+
+
+<!-- ================================================================
+     JAVASCRIPT
+================================================================ -->
+<script>
+    /* ---- Header scroll shadow ---- */
+    const hdr = document.getElementById('hdr');
+    window.addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 20));
+
+    /* ---- Hamburger menu ---- */
+    const burger   = document.getElementById('burger');
+    const mobmenu  = document.getElementById('mobmenu');
+
+    burger.addEventListener('click', () => {
+        burger.classList.toggle('open');
+        mobmenu.classList.toggle('open');
+    });
+
+    function closeMenu() {
+        burger.classList.remove('open');
+        mobmenu.classList.remove('open');
+    }
+
+    document.addEventListener('click', e => {
+        if (!burger.contains(e.target) && !mobmenu.contains(e.target)) closeMenu();
+    });
+
+    /* ---- Smooth scroll (offset for sticky header) ---- */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+            const tgt = document.querySelector(a.getAttribute('href'));
+            if (!tgt) return;
+            e.preventDefault();
+            window.scrollTo({ top: tgt.getBoundingClientRect().top + scrollY - 76, behavior: 'smooth' });
+        });
+    });
+
+    /* ---- Active nav highlight ---- */
+    const secs     = [...document.querySelectorAll('section[id]')];
+    const navLinks = [...document.querySelectorAll('.nav a')];
+
+    window.addEventListener('scroll', () => {
+        let cur = '';
+        secs.forEach(s => { if (scrollY >= s.offsetTop - 110) cur = s.id; });
+        navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + cur));
+    });
+
+    /* ---- Product tabs ---- */
+    function switchTab(tab) {
+        document.querySelectorAll('.cat').forEach(c => c.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById('cat-' + tab).classList.add('active');
+        document.getElementById('tab-' + tab).classList.add('active');
+    }
+
+    /* ---- Intersection Observer (scroll reveal) ---- */
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+
+    document.querySelectorAll('.reveal, .reveal-l, .reveal-r').forEach(el => io.observe(el));
+
+    /* ---- Contact form validation ---- */
+    const form = document.getElementById('cform');
+
+    function check(id, cond, errId) {
+        const el  = document.getElementById(id);
+        const err = document.getElementById(errId);
+        const ok  = cond(el.value.trim());
+        el.classList.toggle('err', !ok);
+        err.classList.toggle('on', !ok);
+        return ok;
+    }
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const v1 = check('fname',  v => v.length >= 2,       'fname-e');
+        const v2 = check('femail', v => emailRe.test(v),     'femail-e');
+        const v3 = check('fmsg',   v => v.length >= 10,      'fmsg-e');
+        if (!(v1 && v2 && v3)) return;
+
+        const btn = document.getElementById('bsend');
+        btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Envoi en cours…';
+        btn.disabled = true;
+
+        setTimeout(() => {
+            form.reset();
+            btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Envoyer le message';
+            btn.disabled = false;
+            const ok = document.getElementById('fsuccess');
+            ok.classList.add('on');
+            setTimeout(() => ok.classList.remove('on'), 6000);
+        }, 1600);
+    });
+
+    ['fname','femail','fmsg'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+            document.getElementById(id).classList.remove('err');
+            document.getElementById(id + '-e').classList.remove('on');
+        });
+    });
+</script>
+</body>
+</html>
